@@ -45,6 +45,13 @@ echo "📦 部署前端到 Cloudflare KV ($KV_KEY) ..."
   --path "D:/项目/jizhang/index.html" \
   --remote
 
+# 图标（Worker 静态路由 /icon.png → KV 键 icon.png，二进制）
+echo "📦 上传主屏幕图标 icon.png ..."
+"$WRANGLER" kv key put "icon.png" \
+  --namespace-id "$KV_NAMESPACE" \
+  --path "D:/项目/jizhang/icon.png" \
+  --remote
+
 SIZE=$(wc -c < "D:/项目/jizhang/index.html")
 echo "✅ 部署成功！($SIZE bytes)"
 echo "🌐 https://ksjizhang.top/"
