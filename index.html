@@ -2518,7 +2518,7 @@ function renderTxItem(r, readOnly) {
   // 归档视图里已有「归档批次」分组标题，条目上不再重复挂「已归档」标签
   const archTag = (r.archived && !readOnly) ? '<span class="tx-acct-tag" style="background:rgba(0,0,0,0.06);color:var(--text-secondary);">已归档</span>' : '';
   return `
-    <div class="tx-item" style="margin:0;cursor:pointer;" onclick="showRecordDetail(${r.id})" data-id="${r.id}">
+    <div class="tx-item" style="margin:0;cursor:pointer;" onclick="showRecordDetail(${r.id})" data-id="${r.id}"${readOnly ? ' data-readonly="1"' : ''}>
       <div class="tx-icon" style="background:${c.color}20;color:${c.color};">${ico(c.icon)}</div>
       <div class="tx-info">
         <div class="tx-category">${r.category}${acctTag}${archTag}</div>
@@ -3599,6 +3599,7 @@ function clearAllData() {
 function initSwipeItems() {
   document.querySelectorAll('.tx-item').forEach(function(item) {
     if (item.closest('.swipe-container') || !item.dataset.id) return;
+    if (item.dataset.readonly === '1') { var rb = item.querySelector('.delete-btn'); if (rb) rb.remove(); return; }
     var oldBtn = item.querySelector('.delete-btn');
     if (oldBtn) oldBtn.remove();
     var id = item.dataset.id;
