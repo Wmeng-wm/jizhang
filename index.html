@@ -711,40 +711,64 @@ input, textarea, select { user-select: text; -webkit-user-select: text; }
 }
 @keyframes aiPop { 0% { transform: scale(0.82); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
 
-/* ── GLM 智能核心（光球） ── */
-.ai-orb { position: relative; width: 112px; height: 112px; margin: 4px 0 8px; }
-.ai-orb-glow {
-  position: absolute; inset: -16px; border-radius: 50%;
-  background: radial-gradient(circle, rgba(88,196,255,0.32), rgba(123,92,255,0.20) 45%, transparent 72%);
-  filter: blur(12px); animation: aiGlow 2.8s ease-in-out infinite;
-}
-@keyframes aiGlow { 0%,100% { transform: scale(0.92); opacity: 0.75; } 50% { transform: scale(1.08); opacity: 1; } }
-.ai-orb-ring {
-  position: absolute; inset: 0; border-radius: 50%;
-  background: conic-gradient(from 0deg, #58C4FF, #4F6EF7 35%, #9B5CFF 65%, #58C4FF);
-  -webkit-mask: radial-gradient(circle, transparent 59%, #000 61%);
-  mask: radial-gradient(circle, transparent 59%, #000 61%);
-  animation: aiSpin 3s linear infinite;
-  filter: drop-shadow(0 0 14px rgba(79,110,247,0.45));
-}
-@keyframes aiSpin { to { transform: rotate(360deg); } }
-@keyframes aiSpinRev { to { transform: rotate(-360deg); } }
-.ai-orbit { position: absolute; border-radius: 50%; pointer-events: none; }
-.ai-orbit.o1 { inset: -8px; border: 0.5px dashed rgba(79,110,247,0.45); animation: aiSpinRev 10s linear infinite; }
-.ai-orbit.o1 i { top: -4px; left: 50%; margin-left: -4px; width: 8px; height: 8px; background: #4F6EF7; box-shadow: 0 0 12px rgba(79,110,247,0.95), 0 0 3px rgba(255,255,255,0.9); }
-.ai-orbit.o2 { inset: -16px; border: 0.5px dashed rgba(88,196,255,0.32); animation: aiSpin 16s linear infinite; }
-.ai-orbit.o2 i { bottom: -3px; left: 50%; margin-left: -3px; width: 6px; height: 6px; background: #58C4FF; box-shadow: 0 0 10px rgba(88,196,255,0.95), 0 0 3px rgba(255,255,255,0.9); }
-.ai-orbit i { position: absolute; border-radius: 50%; }
-.ai-orb-core {
-  position: absolute; inset: 17px; border-radius: 50%;
-  background: radial-gradient(circle at 32% 28%, #FFFFFF 0%, #EAF1FF 42%, #D9E3FF 100%);
-  box-shadow: inset 0 2px 6px rgba(255,255,255,0.95), inset 0 -7px 16px rgba(79,110,247,0.20),
-              0 8px 22px rgba(79,110,247,0.30);
-  display: flex; align-items: center; justify-content: center;
+/* ── 扫描账单动画 ── */
+.ai-scan { position: relative; width: 176px; height: 212px; margin: 0 0 6px; }
+.ai-bill {
+  position: absolute; inset: 14px 12px; border-radius: 14px;
+  background: linear-gradient(160deg, rgba(255,255,255,0.96), rgba(242,246,255,0.90));
+  border: 1px solid rgba(120,140,255,0.30);
+  box-shadow: 0 18px 44px rgba(79,110,247,0.20), inset 0 1px 0 rgba(255,255,255,0.95);
+  padding: 18px 16px 18px 20px; display: flex; flex-direction: column; justify-content: center; gap: 11px;
   animation: aiFloat 3.4s ease-in-out infinite;
+  overflow: hidden;
 }
+.ai-bill::before {
+  content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
+  background: linear-gradient(180deg, #58C4FF, #7B5CFF);
+  border-radius: 14px 0 0 14px;
+}
+.ai-bill-merchant { width: 46%; height: 10px; border-radius: 5px; background: #3A47B5; opacity: 0.55; }
+.ai-bill-amount { font-size: 30px; font-weight: 800; letter-spacing: 0.5px; line-height: 1; margin: 2px 0;
+  background: linear-gradient(100deg, #3A47B5 10%, #7B5CFF 50%, #58C4FF 90%);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: #3A47B5; }
+.ai-bill-amount small { font-size: 16px; font-weight: 700; }
+.ai-bill-row { height: 7px; border-radius: 4px; background: #D9DEF7; }
+.ai-bill-row.w60 { width: 60%; }
+.ai-bill-cat {
+  align-self: flex-start; padding: 4px 11px; border-radius: 8px; margin-top: 2px;
+  font-size: 11px; font-weight: 700; color: #fff; letter-spacing: 1px;
+  background: linear-gradient(90deg, #58C4FF, #4F6EF7);
+  box-shadow: 0 3px 8px rgba(79,110,247,0.32);
+}
+.ai-scan-line {
+  position: absolute; left: 12px; right: 12px; height: 54px; top: 6%;
+  border-radius: 10px;
+  background: linear-gradient(to bottom,
+    transparent 0%,
+    rgba(88,196,255,0.05) 32%,
+    rgba(88,196,255,0.55) 48%,
+    #58C4FF 50%,
+    rgba(123,92,255,0.55) 52%,
+    rgba(123,92,255,0.05) 68%,
+    transparent 100%);
+  filter: drop-shadow(0 0 10px rgba(88,196,255,0.85)) drop-shadow(0 0 22px rgba(79,110,247,0.50));
+  animation: scanSweep 2.4s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+@keyframes scanSweep {
+  0%   { top: 6%;  opacity: 0; }
+  12%  { opacity: 1; }
+  50%  { opacity: 1; }
+  88%  { opacity: 1; }
+  100% { top: 68%; opacity: 0; }
+}
+.ai-scan-corner { position: absolute; width: 22px; height: 22px; border: 2px solid #6C82FF; filter: drop-shadow(0 0 6px rgba(79,110,247,0.6)); }
+.ai-scan-corner.tl { left: 0; top: 0; border-right: none; border-bottom: none; border-top-left-radius: 10px; }
+.ai-scan-corner.tr { right: 0; top: 0; border-left: none; border-bottom: none; border-top-right-radius: 10px; }
+.ai-scan-corner.bl { left: 0; bottom: 0; border-right: none; border-top: none; border-bottom-left-radius: 10px; }
+.ai-scan-corner.br { right: 0; bottom: 0; border-left: none; border-top: none; border-bottom-right-radius: 10px; }
+.ai-scan-pulse { position: absolute; left: 20px; right: 20px; bottom: 8px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, transparent, rgba(88,196,255,0.75), transparent); animation: scanPulse 2.4s ease-in-out infinite; }
+@keyframes scanPulse { 0%,100% { opacity: 0.12; transform: scaleX(0.55); } 50% { opacity: 0.85; transform: scaleX(1); } }
 @keyframes aiFloat { 0%,100% { transform: translateY(-1.5px); } 50% { transform: translateY(2.5px); } }
-.ai-orb-core svg { width: 34px; height: 34px; filter: drop-shadow(0 2px 8px rgba(79,110,247,0.40)); }
 
 /* ── 流光渐变标题 ── */
 .ai-loading-text {
@@ -2006,6 +2030,9 @@ const ICO = {
   file:'<path d="M6 2.5h8L19 7.5V21a1 1 0 01-1 1H6a1 1 0 01-1-1V3.5a1 1 0 011-1z"/><path d="M14 2.5V7.5h5"/><path d="M9 13.5h6M9 16.8h6"/>',
   bus:'<rect x="4" y="3.5" width="16" height="13.5" rx="2.5"/><path d="M4 11h16"/><path d="M7.5 21l-1 2.5M16.5 21l1 2.5"/><circle cx="8" cy="15.5" r="1"/><circle cx="16" cy="15.5" r="1"/>',
   fuel:'<path d="M5.5 3h8v11a1.5 1.5 0 001.5 1.5h2a1.5 1.5 0 001.5-1.5V8.5l2 2.5"/><path d="M5.5 14v6.5h12V14"/><path d="M9.5 20.5v-4h4v4"/><path d="M9.5 6h4"/>',
+  toll:'<path d="M4 18.5h16"/><path d="M6.5 18.5v-8a2 2 0 012-2h7a2 2 0 012 2v8"/><path d="M8 12h8"/>',
+  gear:'<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8"/>',
+  droplet:'<path d="M12 3.5c3.2 4.4 6 7.4 6 10.5a6 6 0 01-12 0c0-3.1 2.8-6.1 6-10.5z"/>',
   boat:'<path d="M3.5 15.5L12 12l8.5 3.5"/><path d="M3.5 15.5l2 5h13l2-5"/><path d="M6.5 15.5V11M17.5 15.5V11M12 12V7.5"/><path d="M8.5 7.5h7"/>',
   archive:'<rect x="3" y="3.5" width="18" height="4.5" rx="1.5"/><path d="M5 8v11.5A1.5 1.5 0 006.5 21h11a1.5 1.5 0 001.5-1.5V8"/><path d="M10 12.5h4"/>',
 };
@@ -2020,6 +2047,11 @@ const CATEGORIES = {
     expense: [
       { name: '餐饮', icon: 'food', color: '#F56C6C' },
       { name: '交通', icon: 'car', color: '#E6A23C' },
+      { name: '加油', icon: 'fuel', color: '#EF4444' },
+      { name: '高速费', icon: 'toll', color: '#6366F1' },
+      { name: '停车费', icon: 'parking', color: '#3B82F6' },
+      { name: '保养', icon: 'gear', color: '#F97316' },
+      { name: '洗车', icon: 'droplet', color: '#0EA5E9' },
       { name: '购物', icon: 'shopping', color: '#FF6B9D' },
       { name: '住房', icon: 'home', color: '#64748B' },
       { name: '水电燃气', icon: 'bolt', color: '#F59E0B' },
@@ -2061,6 +2093,8 @@ const CATEGORIES = {
       { name: '办公用品', icon: 'office', color: '#6366F1' },
       { name: '快递邮寄', icon: 'package', color: '#8B5CF6' },
       { name: '停车费', icon: 'parking', color: '#3B82F6' },
+      { name: '加油', icon: 'fuel', color: '#EF4444' },
+      { name: '高速费', icon: 'toll', color: '#6366F1' },
       { name: '应酬招待', icon: 'coffee', color: '#E6A23C' },
       { name: '培训学习', icon: 'graduation', color: '#10B981' },
       { name: '其他', icon: 'cash', color: '#9CA3AF' },
@@ -2296,7 +2330,7 @@ function showToast(msg) {
 }
 
 // AI 识别中动态遮罩（截图识别时显示，识别结束隐藏）
-var AI_STAGES = ['正在读取截图内容', '提取金额与日期', '匹配发票类别'];
+var AI_STAGES = ['正在扫描账单内容', '提取金额与分类', '匹配消费类别'];
 function showAiLoading() {
   var el = document.getElementById('aiLoadingOverlay');
   if (!el) return;
@@ -3135,6 +3169,10 @@ var AI_ALIAS = {
   '打车':'网约车', '出租车':'交通', '出租':'交通', '公交':'交通', '地铁':'交通', '一卡通':'交通',
   '动车':'高铁', '火车票':'高铁', '列车':'高铁', '机票':'飞机', '航班':'飞机',
   '停车':'停车费', '停泊':'停车费', '酒店':'酒店', '宾馆':'酒店', '民宿':'酒店', '住宿':'酒店',
+  '石油':'加油', '汽油':'加油', '油费':'加油', '燃油':'加油', '柴油':'加油', '加气':'加油', '加油站':'加油',
+  '高速':'高速费', '过路费':'高速费', '路桥费':'高速费', '通行费':'高速费', 'ETC':'高速费', 'etc':'高速费',
+  '4s店':'保养', '4S店':'保养', '维修':'保养', '汽车保养':'保养', '机油':'保养', '汽修':'保养',
+  '汽车美容':'洗车', '精洗':'洗车', '打蜡':'洗车',
   '办公':'办公用品', '文具':'办公用品', '快递':'快递邮寄', '顺丰':'快递邮寄',
   '话费':'通讯', '手机充值':'通讯', '宽带':'通讯', '流量':'通讯',
   '水费':'水电燃气', '电费':'水电燃气', '燃气':'水电燃气', '水电':'水电燃气',
@@ -3210,7 +3248,11 @@ var AI_RULES = [
   { account:'personal', category:'美容',  keys:['美容','美发','理发','染发','烫发','spa','造型','美甲'], merchant:null },
   { account:'personal', category:'运动健身', keys:['健身','游泳','瑜伽','健身房','私教','运动','羽毛球','登山'], merchant:null },
   { account:'personal', category:'信用卡', keys:['信用卡','还款','还信用卡','账单'], merchant:null },
-  { account:'personal', category:'保险',  keys:['保险','保费','人寿','车险','健康险','买保险'], merchant:null }
+  { account:'personal', category:'保险',  keys:['保险','保费','人寿','车险','健康险','买保险'], merchant:null },
+  { account:'personal', category:'加油',  keys:['加油站','加油','石油','汽油','柴油','中国石油','中石油','中国石化','中石化','壳牌','延长石油','加气站'], merchant:'加油' },
+  { account:'personal', category:'高速费', keys:['高速','过路费','通行费','etc','路桥费','高速费'], merchant:'高速' },
+  { account:'personal', category:'保养',  keys:['4s店','4S店','保养','维修','机油','轮胎','汽修'], merchant:'保养' },
+  { account:'personal', category:'洗车',  keys:['洗车','汽车美容','精洗','打蜡'], merchant:'洗车' }
 ];
 // 支付方式/干扰词：备注清洗时剔除（不能把"支付宝/微信/某某银行/尾号"当成商家）
 var AI_PAY_WORDS = ['微信支付','微信','支付宝','云闪付','银联','银行卡','尾号','快捷支付','财付通','apple pay','applepay','支付成功','已支付','交易成功','成功付款','付款成功'];
@@ -3291,7 +3333,7 @@ function applyAiRules(r) {
 // 字典结构：{ 商家关键词: { acct:'work/personal', cat:'分类', type:'expense/income', count:次数 } }
 var AI_LEARN = {};
 var AI_LEARN_MIN = 1;                 // 最少出现次数才生效（1=记一次就学）
-var AI_LEARN_STOP = ['餐饮','交通','购物','住房','水电燃气','通讯','医疗','教育','超市','美容','运动健身','宠物','烟酒','信用卡','保险','其他','飞机','高铁','网约车','酒店','娱乐','办公用品','快递邮寄','停车费','应酬招待','培训学习','早餐','午餐','晚餐','早饭','午饭','晚饭','快车','标准间','单间','拿铁','中杯','大杯','小票','消费','支付','转账','还款','充值','缴费','订单','账单','收入','工资','报销'];
+var AI_LEARN_STOP = ['餐饮','交通','购物','住房','水电燃气','通讯','医疗','教育','超市','美容','运动健身','宠物','烟酒','信用卡','保险','其他','飞机','高铁','网约车','酒店','娱乐','办公用品','快递邮寄','停车费','加油','高速费','保养','洗车','应酬招待','培训学习','早餐','午餐','晚餐','早饭','午饭','晚饭','快车','标准间','单间','拿铁','中杯','大杯','小票','消费','支付','转账','还款','充值','缴费','订单','账单','收入','工资','报销'];
 
 // 从一条备注里提取「商家关键词」：取去掉支付词后的第一个词（如 "如家酒店 标准间" → "如家酒店"）
 function learnKey(note) {
@@ -7474,11 +7516,19 @@ async function autoImportMails(silent) {
         } catch (e) { unknown++; continue; }
         // 有主发票时，同邮件图片作为附单保留；没有主发票时仍留给人工处理。
         if (att.type && att.type.indexOf('image/') === 0) {
-          supportImageAtts.push({ att: att, file: file, kind: inferSupportKind(att.name) });
+          if (att.ocrResult && (att.ocrResult.number || parseFloat(att.ocrResult.amount) > 0)) {
+            invoiceAtts.push({ att: att, file: file, rec: att.ocrResult });
+          } else {
+            supportImageAtts.push({ att: att, file: file, kind: inferSupportKind(att.name) });
+          }
           continue;
         }
         var rec = null;
-        try { rec = await recognizeInvoiceFile(file, att.ofdText); } catch (e) { rec = null; }
+        if (att.ocrResult && (att.ocrResult.number || parseFloat(att.ocrResult.amount) > 0)) {
+          rec = att.ocrResult;
+        } else {
+          try { rec = await recognizeInvoiceFile(file, att.ofdText); } catch (e) { rec = null; }
+        }
         var supportKind = classifyMailSupport(att, rec);
         if (supportKind) {
           supportAtts.push({ att: att, file: file, rec: rec, kind: supportKind });
@@ -8287,17 +8337,23 @@ ensureInvoiceWorkspace().then(function() {
 </script>
 <div class="ai-loading-overlay" id="aiLoadingOverlay">
   <div class="ai-loading-card">
-    <div class="ai-orb">
-      <div class="ai-orb-glow"></div>
-      <div class="ai-orb-ring"></div>
-      <div class="ai-orbit o1"><i></i></div>
-      <div class="ai-orbit o2"><i></i></div>
-      <div class="ai-orb-core">
-        <svg viewBox="0 0 24 24"><defs><linearGradient id="glmStar" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#58C4FF"/><stop offset="0.55" stop-color="#4F6EF7"/><stop offset="1" stop-color="#9B5CFF"/></linearGradient></defs><path fill="url(#glmStar)" d="M11 2.2c.85 4.8 2.5 6.45 7.3 7.3-4.8.85-6.45 2.5-7.3 7.3-.85-4.8-2.5-6.45-7.3-7.3 4.8-.85 6.45-2.5 7.3-7.3z"/><path fill="url(#glmStar)" opacity="0.85" d="M18.6 14.6c.4 2.3 1.2 3.1 3.5 3.5-2.3.4-3.1 1.2-3.5 3.5-.4-2.3-1.2-3.1-3.5-3.5 2.3-.4 3.1-1.2 3.5-3.5z"/></svg>
+    <div class="ai-scan">
+      <div class="ai-scan-corner tl"></div>
+      <div class="ai-scan-corner tr"></div>
+      <div class="ai-scan-corner bl"></div>
+      <div class="ai-scan-corner br"></div>
+      <div class="ai-bill">
+        <div class="ai-bill-merchant"></div>
+        <div class="ai-bill-amount"><small>¥</small>88.00</div>
+        <div class="ai-bill-row w60"></div>
+        <div class="ai-bill-row"></div>
+        <div class="ai-bill-cat">消费</div>
       </div>
+      <div class="ai-scan-line"></div>
+      <div class="ai-scan-pulse"></div>
     </div>
     <div class="ai-loading-text">GLM 智能识别</div>
-    <div class="ai-loading-sub" id="aiLoadingSub">正在读取截图内容</div>
+    <div class="ai-loading-sub" id="aiLoadingSub">正在扫描账单内容</div>
   </div>
 </div>
 </body>
